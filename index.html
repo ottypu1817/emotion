@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>情緒人臉辨識遊戲</title>
+    <meta
+      name="description"
+      content="一個可在瀏覽器中即時辨識人臉與表情的靜態遊戲頁面。"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/face-api.js@0.22.2/dist/face-api.min.js"
+    ></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <p class="eyebrow">靜態網頁 · 即時辨識</p>
+        <h1>情緒人臉辨識遊戲</h1>
+        <p class="hero-copy">
+          開啟鏡頭後，系統會即時辨識你的臉部位置與七種常見表情百分比，並提供一個可猜測的遊戲答案。
+        </p>
+        <div class="hero-actions">
+          <button id="loadBtn" class="primary-btn">載入模型</button>
+          <button id="startBtn" class="primary-btn" disabled>開啟鏡頭</button>
+          <button id="stopBtn" class="secondary-btn" disabled>停止鏡頭</button>
+        </div>
+      </header>
+
+      <main class="content-grid">
+        <section class="panel camera-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">即時鏡頭</p>
+              <h2>辨識人臉</h2>
+            </div>
+            <span id="statusBadge" class="status-pill status-waiting">等待載入模型</span>
+          </div>
+
+          <div class="video-wrapper">
+            <video id="video" autoplay playsinline muted></video>
+            <canvas id="overlay"></canvas>
+            <div id="emptyState" class="empty-state">
+              點擊「載入模型」後，再點擊「開啟鏡頭」開始遊戲。
+            </div>
+          </div>
+
+          <div class="meta-row">
+            <span class="meta-chip">偵測到人臉：<strong id="faceCount">0</strong></span>
+            <span class="meta-chip">辨識模式：<strong>Tiny Face Detector</strong></span>
+          </div>
+        </section>
+
+        <section class="panel result-panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-label">表情分析</p>
+              <h2>各種表情百分比</h2>
+            </div>
+            <span id="faceCountBadge" class="status-pill status-idle">尚未偵測</span>
+          </div>
+
+          <div id="resultSummary" class="result-summary">
+            <p>目前尚未取得辨識結果。</p>
+          </div>
+
+          <div id="bars" class="bars"></div>
+
+          <div class="answer-box">
+            <div>
+              <p class="panel-label">表情辨識答案</p>
+              <h3>你覺得這是什麼表情？</h3>
+            </div>
+            <p id="answerText" class="answer-text">等待系統辨識...</p>
+            <div id="answerButtons" class="answer-buttons"></div>
+            <p id="guessResult" class="guess-result">選擇一個答案來開始遊戲。</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          這個頁面可直接部署到 GitHub Pages。推送到 <strong>main</strong> 分支後，
+          Actions 會自動更新你的網站。
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
